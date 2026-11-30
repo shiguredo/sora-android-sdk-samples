@@ -28,6 +28,7 @@ class VoiceChatRoomSetupActivity : AppCompatActivity() {
     private val roleOptions = listOf("SENDRECV", "SENDONLY", "RECVONLY")
     private val dataChannelSignalingOptions = listOf("未指定", "無効", "有効")
     private val ignoreDisconnectWebSocketOptions = listOf("未指定", "無効", "有効")
+    private val backgroundCallOptions = listOf("無効", "有効")
 
     private lateinit var binding: ActivityVoiceChatRoomSetupBinding
 
@@ -57,6 +58,7 @@ class VoiceChatRoomSetupActivity : AppCompatActivity() {
         binding.roleSelection.name.text = "ロール"
         binding.dataChannelSignalingSelection.name.text = "データチャネル"
         binding.ignoreDisconnectWebSocketSelection.name.text = "WS 切断を無視"
+        binding.backgroundCallSelection.name.text = "バックグラウンド通話"
         setupDropdowns(
             listOf(
                 DropdownConfig(binding.audioCodecSelection.spinner, audioCodecOptions),
@@ -64,6 +66,7 @@ class VoiceChatRoomSetupActivity : AppCompatActivity() {
                 DropdownConfig(binding.roleSelection.spinner, roleOptions),
                 DropdownConfig(binding.dataChannelSignalingSelection.spinner, dataChannelSignalingOptions),
                 DropdownConfig(binding.ignoreDisconnectWebSocketSelection.spinner, ignoreDisconnectWebSocketOptions),
+                DropdownConfig(binding.backgroundCallSelection.spinner, backgroundCallOptions),
             ),
         )
     }
@@ -105,7 +108,7 @@ class VoiceChatRoomSetupActivity : AppCompatActivity() {
         val audioBitRate = binding.audioBitRateSelection.spinner.selectedItem()
         val dataChannelSignaling = binding.dataChannelSignalingSelection.spinner.selectedItem()
         val ignoreDisconnectWebSocket = binding.ignoreDisconnectWebSocketSelection.spinner.selectedItem()
-        val backgroundCall = binding.backgroundCallCheck.isChecked
+        val backgroundCall = isBackgroundCallEnabled()
 
         val intent = Intent(this, VoiceChatRoomActivity::class.java)
         intent.putExtra("CHANNEL_NAME", channelName)
@@ -119,8 +122,10 @@ class VoiceChatRoomSetupActivity : AppCompatActivity() {
         startActivity(intent)
     }
 
+    private fun isBackgroundCallEnabled(): Boolean = binding.backgroundCallSelection.spinner.selectedItem() == "有効"
+
     private fun needsNotificationPermission(): Boolean {
-        if (!binding.backgroundCallCheck.isChecked) {
+        if (!isBackgroundCallEnabled()) {
             return false
         }
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
