@@ -24,6 +24,7 @@ class VoiceChatRoomSetupActivity : AppCompatActivity() {
 
     private val audioCodecOptions = listOf("未指定", "OPUS")
     private val audioBitRateOptions = SoraBitRateOptions.audio
+    private val audioStereoOptions = listOf("モノラル", "ステレオ")
 
     private val roleOptions = listOf("SENDRECV", "SENDONLY", "RECVONLY")
     private val dataChannelSignalingOptions = listOf("未指定", "無効", "有効")
@@ -55,6 +56,7 @@ class VoiceChatRoomSetupActivity : AppCompatActivity() {
         binding.start.setOnClickListener { startVoiceChat() }
         binding.audioCodecSelection.name.text = "音声コーデック"
         binding.audioBitRateSelection.name.text = "音声ビットレート"
+        binding.audioStereoSelection.name.text = "音声送信"
         binding.roleSelection.name.text = "ロール"
         binding.dataChannelSignalingSelection.name.text = "データチャネル"
         binding.ignoreDisconnectWebSocketSelection.name.text = "WS 切断を無視"
@@ -63,6 +65,7 @@ class VoiceChatRoomSetupActivity : AppCompatActivity() {
             listOf(
                 DropdownConfig(binding.audioCodecSelection.spinner, audioCodecOptions),
                 DropdownConfig(binding.audioBitRateSelection.spinner, audioBitRateOptions),
+                DropdownConfig(binding.audioStereoSelection.spinner, audioStereoOptions),
                 DropdownConfig(binding.roleSelection.spinner, roleOptions),
                 DropdownConfig(binding.dataChannelSignalingSelection.spinner, dataChannelSignalingOptions),
                 DropdownConfig(binding.ignoreDisconnectWebSocketSelection.spinner, ignoreDisconnectWebSocketOptions),
@@ -106,6 +109,7 @@ class VoiceChatRoomSetupActivity : AppCompatActivity() {
         val role = binding.roleSelection.spinner.selectedItem()
         val audioCodec = binding.audioCodecSelection.spinner.selectedItem()
         val audioBitRate = binding.audioBitRateSelection.spinner.selectedItem()
+        val audioStereo = binding.audioStereoSelection.spinner.selectedItem()
         val dataChannelSignaling = binding.dataChannelSignalingSelection.spinner.selectedItem()
         val ignoreDisconnectWebSocket = binding.ignoreDisconnectWebSocketSelection.spinner.selectedItem()
         val backgroundCall = isBackgroundCallEnabled()
@@ -115,6 +119,7 @@ class VoiceChatRoomSetupActivity : AppCompatActivity() {
         intent.putExtra("ROLE", role)
         intent.putExtra("AUDIO_CODEC", audioCodec)
         intent.putExtra("AUDIO_BIT_RATE", audioBitRate)
+        intent.putExtra(VoiceChatRoomActivity.EXTRA_AUDIO_STEREO, audioStereo)
         intent.putExtra("DATA_CHANNEL_SIGNALING", dataChannelSignaling)
         intent.putExtra("IGNORE_DISCONNECT_WEBSOCKET", ignoreDisconnectWebSocket)
         intent.putExtra(VoiceChatRoomActivity.EXTRA_BACKGROUND_CALL, backgroundCall)

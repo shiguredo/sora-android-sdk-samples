@@ -57,6 +57,9 @@
                     android:id="@+id/audioBitRateSelection"/>
                 <include
                     layout="@layout/signaling_selection"
+                    android:id="@+id/audioStereoSelection"/>
+                <include
+                    layout="@layout/signaling_selection"
                     android:id="@+id/dataChannelSignalingSelection"/>
                 <include
                     layout="@layout/signaling_selection"
