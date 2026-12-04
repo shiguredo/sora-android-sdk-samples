@@ -33,12 +33,14 @@ class VoiceChatRoomActivity : AppCompatActivity() {
         private val TAG = VoiceChatRoomActivity::class.simpleName
 
         internal const val EXTRA_BACKGROUND_CALL = "BACKGROUND_CALL"
+        internal const val EXTRA_AUDIO_STEREO = "AUDIO_STEREO"
     }
 
     private var channelName: String = ""
 
     private var audioCodec: SoraAudioOption.Codec = SoraAudioOption.Codec.DEFAULT
     private var audioBitRate: Int? = null
+    private var audioStereo = false
     private var role = SoraRoleType.SENDRECV
     private var dataChannelSignaling: Boolean? = null
     private var ignoreDisconnectWebSocket: Boolean? = null
@@ -87,6 +89,13 @@ class VoiceChatRoomActivity : AppCompatActivity() {
             when (intent.getStringExtra("AUDIO_BIT_RATE")) {
                 "未指定" -> null
                 else -> intent.getStringExtra("AUDIO_BIT_RATE")?.toInt()
+            }
+
+        audioStereo =
+            when (intent.getStringExtra(EXTRA_AUDIO_STEREO)) {
+                "モノラル" -> false
+                "ステレオ" -> true
+                else -> false
             }
 
         role =
@@ -293,6 +302,7 @@ class VoiceChatRoomActivity : AppCompatActivity() {
                 signalingMetadata = signalingMetadata,
                 audioCodec = audioCodec,
                 audioBitRate = audioBitRate,
+                audioStereo = audioStereo,
                 roleType = role,
                 listener = channelListener,
             )
